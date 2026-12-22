@@ -1,0 +1,1333 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>PRO VIDEO</title>
+
+<style>
+*{box-sizing:border-box}
+
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ color:#171717;
+ background:#f5f5f5;
+ padding-bottom:75px
+}
+
+button{font:inherit;border:0;cursor:pointer}
+
+/* HEADER */
+
+header{
+ height:52px;
+ padding:0 12px;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ background:white;
+ position:relative;
+ z-index:10
+}
+
+.brand{
+ font-size:21px;
+ font-weight:800;
+ display:flex;
+ align-items:center;
+ gap:7px
+}
+
+.mark{
+ background:#f0003c;
+ color:white;
+ padding:5px 8px;
+ border-radius:9px
+}
+
+.headbtn{
+ background:none;
+ font-size:25px
+}
+
+/* SEARCH */
+
+.search{
+ display:none;
+ padding:10px;
+ gap:8px;
+ background:white
+}
+
+.search.show{display:flex}
+
+.search input{
+ flex:1;
+ min-width:0;
+ border:0;
+ background:#f1f1f4;
+ padding:12px;
+ border-radius:25px
+}
+
+.search button{
+ background:#f0003c;
+ color:white;
+ border-radius:25px;
+ padding:0 16px
+}
+
+/* CATEGORY */
+
+.tabs{
+ display:flex;
+ gap:6px;
+ overflow-x:auto;
+ padding:7px 9px;
+ white-space:nowrap;
+ scrollbar-width:none;
+ background:white;
+ position:relative;
+ z-index:8
+}
+
+.tabs button{
+ background:#f1f1f3;
+ border-radius:25px;
+ padding:8px 13px;
+ font-size:13px
+}
+
+.tabs button.active{
+ background:#fbe8ee;
+ border:1px solid #f1b9ca
+}
+
+.tabs .plus{
+ background:white;
+ font-size:23px;
+ padding:5px 10px
+}
+
+/* PLAYER */
+
+.home-player{
+ display:none;
+ position:sticky;
+ top:0;
+ left:0;
+ right:0;
+ z-index:20;
+ width:100%;
+ flex-shrink:0;
+ background:white;
+ box-shadow:0 3px 12px #0002;
+ border-bottom:1px solid #eee;
+ transform:none!important;
+ transition:none!important
+}
+
+.home-player.show{
+ display:block!important;
+ transform:none!important;
+ transition:none!important
+}
+
+.home-player-top{
+ height:42px;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ padding:0 12px;
+ font-size:16px
+}
+
+.home-player-top button{
+ background:#eee;
+ border-radius:50%;
+ width:30px;
+ height:30px;
+ font-size:20px
+}
+
+.home-player-frame{
+ width:100%;
+ height:200px;
+ aspect-ratio:unset!important;
+ flex-shrink:0;
+ background:#000
+}
+
+.home-player-frame iframe{
+ width:100%;
+ height:100%;
+ border:0;
+ display:block
+}
+
+/* HIDE TITLE */
+
+.home-player-info{
+ display:none!important
+}
+
+/* PLAYER BUTTONS */
+
+.home-player-actions{
+ display:grid;
+ grid-template-columns:repeat(4,1fr);
+ height:65px;
+ padding:3px 2px;
+ background:white
+}
+
+.home-player-actions button{
+ background:white;
+ font-size:11px;
+ padding:3px;
+ color:#444
+}
+
+.home-player-actions button span{
+ display:block;
+ font-size:20px;
+ margin-bottom:2px
+}
+
+.home-player-actions .red{
+ color:#e00036
+}
+
+/* VIDEO FEED */
+
+#videos{
+ display:block;
+ width:100%;
+ background:#f5f5f5
+}
+
+.card{
+ width:100%;
+ background:white;
+ margin-bottom:7px;
+ overflow:hidden;
+ cursor:pointer
+}
+
+.card-thumb{
+ position:relative;
+ width:100%;
+ aspect-ratio:16/9;
+ background:#ddd;
+ overflow:hidden
+}
+
+.card-thumb img{
+ width:100%;
+ height:100%;
+ object-fit:cover;
+ display:block
+}
+
+.duration{
+ position:absolute;
+ right:8px;
+ bottom:8px;
+ background:#000c;
+ color:white;
+ font-size:11px;
+ padding:3px 6px;
+ border-radius:4px
+}
+
+.card-info{
+ display:flex;
+ gap:8px;
+ padding:7px 9px;
+ background:white
+}
+
+.channel-avatar{
+ width:30px;
+ height:30px;
+ flex-shrink:0;
+ border-radius:50%;
+ background:#ddd;
+ object-fit:cover
+}
+
+.card-details{
+ flex:1;
+ min-width:0
+}
+
+.card-title{
+ font-size:13px;
+ font-weight:600;
+ line-height:1.3;
+ display:-webkit-box;
+ -webkit-line-clamp:2;
+ -webkit-box-orient:vertical;
+ overflow:hidden
+}
+
+.card-meta{
+ color:#777;
+ font-size:11px;
+ margin-top:4px;
+ line-height:1.5
+}
+
+.card-menu{
+ font-size:19px;
+ color:#555;
+ padding:0 5px;
+ background:white
+}
+
+#message,#loading{
+ text-align:center;
+ padding:15px;
+ color:#777
+}
+
+#sentinel{height:25px}
+
+/* PAGES */
+
+#homePage{display:block}
+
+.page{
+ display:none;
+ background:#f5f6f8;
+ min-height:75vh
+}
+
+.page.active{display:block}
+
+.heading{
+ background:white;
+ padding:20px 16px;
+ font-size:22px;
+ font-weight:bold
+}
+
+.content{padding:12px}
+
+.item{
+ background:white;
+ border-radius:12px;
+ padding:14px;
+ margin:10px 0;
+ overflow-wrap:anywhere
+}
+
+.item p{
+ color:#777;
+ font-size:13px
+}
+
+.item button{
+ background:#f0003c;
+ color:white;
+ padding:9px 12px;
+ border-radius:8px;
+ margin:5px 5px 0 0
+}
+
+.item .delete{background:#333}
+
+.offline{
+ width:100%;
+ margin-top:12px
+}
+
+.empty{
+ text-align:center;
+ padding:35px;
+ color:#888
+}
+
+/* BOTTOM NAV */
+
+.bottom{
+ position:fixed;
+ bottom:0;
+ left:0;
+ width:100%;
+ height:68px;
+ display:flex;
+ justify-content:space-around;
+ align-items:center;
+ background:white;
+ border-top:1px solid #eee;
+ z-index:25
+}
+
+.bottom button{
+ background:none;
+ color:#666;
+ font-size:12px
+}
+
+.bottom button.active{color:#e00045}
+
+.bottom b{
+ display:block;
+ font-size:24px;
+ margin-bottom:3px
+}
+
+/* MODAL */
+
+.modal{
+ display:none;
+ position:fixed;
+ inset:0;
+ background:#0009;
+ z-index:30;
+ align-items:center;
+ justify-content:center;
+ padding:15px
+}
+
+.modalbox{
+ background:white;
+ width:100%;
+ max-width:390px;
+ padding:20px;
+ border-radius:18px
+}
+
+.modalbox label{
+ display:block;
+ margin-top:12px;
+ font-weight:bold
+}
+
+.modalbox select{
+ width:100%;
+ padding:13px;
+ margin-top:7px;
+ border:1px solid #ddd;
+ border-radius:9px;
+ background:white
+}
+
+.modalbox button{
+ width:100%;
+ padding:13px;
+ margin-top:12px;
+ border-radius:9px;
+ background:#f0003c;
+ color:white
+}
+
+.modalbox .cancel{background:#333}
+
+.bar{
+ height:9px;
+ background:#eee;
+ border-radius:10px;
+ margin-top:14px;
+ overflow:hidden
+}
+
+.bar div{
+ height:100%;
+ width:0;
+ background:#f0003c
+}
+
+#downloadMessage{overflow-wrap:anywhere}
+
+@media(min-width:700px){
+
+ #videos{
+  max-width:850px;
+  margin:auto
+ }
+
+ .home-player{
+  max-width:850px;
+  margin:auto
+ }
+
+}
+</style>
+</head>
+
+<body>
+
+<!-- HOME -->
+
+<section id="homePage">
+
+<header>
+
+ <div class="brand">
+  <span class="mark">▶</span>
+  Premium
+ </div>
+
+ <button class="headbtn" onclick="toggleSearch()">⌕</button>
+
+</header>
+
+<!-- SEARCH -->
+
+<div class="search" id="searchBox">
+
+ <input id="query" placeholder="Search videos...">
+
+ <button onclick="searchVideos()">Search</button>
+
+</div>
+
+<!-- CATEGORY -->
+
+<nav class="tabs">
+
+ <button class="plus" onclick="toggleSearch()">＋</button>
+
+ <button class="active" onclick="category('Bangla viral videos',this)">Home</button>
+
+ <button onclick="category('Bangla new videos',this)">Subs</button>
+
+ <button onclick="category('Bangla music',this)">Music</button>
+
+ <button onclick="category('Bangla live',this)">Live</button>
+
+ <button onclick="category('Bangla podcast',this)">Podcast</button>
+
+ <button onclick="category('Bangla gaming',this)">Gaming</button>
+
+</nav>
+
+<!-- NOW PLAYING -->
+
+<div id="homePlayer" class="home-player">
+
+ <div class="home-player-top">
+
+  <b>Now Playing</b>
+
+  <button onclick="closeHomePlayer()">✕</button>
+
+ </div>
+
+ <div class="home-player-frame">
+
+  <iframe id="homePlayerFrame"
+   allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+   allowfullscreen>
+  </iframe>
+
+ </div>
+
+ <div class="home-player-info">
+
+  <div id="homePlayerTitle"></div>
+
+  <div id="homePlayerChannel"></div>
+
+ </div>
+
+ <div class="home-player-actions">
+
+  <button onclick="saveVideo()">
+   <span>▣</span>
+   Save
+  </button>
+
+  <button onclick="popupVideo()">
+   <span>▱</span>
+   Popup
+  </button>
+
+  <button onclick="shareVideo()">
+   <span style="color:#19a65a">●</span>
+   Share
+  </button>
+
+  <button class="red" onclick="openDownload()">
+   <span>⬇</span>
+   Download
+  </button>
+
+ </div>
+
+</div>
+
+<!-- VIDEOS -->
+
+<div id="message"></div>
+
+<div id="videos"></div>
+
+<div id="loading" style="display:none">
+ Loading more videos...
+</div>
+
+<div id="sentinel"></div>
+
+</section>
+
+<!-- MY FILES -->
+
+<section class="page" id="filesPage">
+
+ <div class="heading">My Downloads</div>
+
+ <div class="content" id="files"></div>
+
+</section>
+
+<!-- HISTORY -->
+
+<section class="page" id="historyPage">
+
+ <div class="heading">Download History</div>
+
+ <div class="content" id="history"></div>
+
+</section>
+
+<!-- BOTTOM NAV -->
+
+<nav class="bottom">
+
+ <button class="active" onclick="showPage('homePage',this)">
+  <b>⌂</b>
+  HOME
+ </button>
+
+ <button onclick="showPage('filesPage',this)">
+  <b>⇩</b>
+  MY FILES
+ </button>
+
+ <button onclick="showPage('historyPage',this)">
+  <b>◷</b>
+  HISTORY
+ </button>
+
+</nav>
+
+<!-- DOWNLOAD MODAL -->
+
+<div class="modal" id="modal">
+
+ <div class="modalbox">
+
+  <h2>Download Options</h2>
+
+  <label>Format</label>
+
+  <select id="format">
+
+   <option value="mp4">MP4 Video</option>
+
+   <option value="mp3">MP3 Audio</option>
+
+  </select>
+
+  <label>Quality</label>
+
+  <select id="quality">
+
+   <option>360</option>
+
+   <option>480</option>
+
+   <option selected>720</option>
+
+   <option>1080</option>
+
+  </select>
+
+  <button onclick="startDownload()">
+   Start Download
+  </button>
+
+  <div class="bar">
+
+   <div id="progress"></div>
+
+  </div>
+
+  <p id="downloadMessage"></p>
+
+  <button class="cancel" onclick="closeModal()">
+   Close
+  </button>
+
+ </div>
+
+</div>
+
+<script>
+
+let query='Bangla viral videos';
+let token=null;
+let busy=false;
+let current=null;
+let observer=null;
+
+/* API */
+
+async function api(url,opt={}){
+
+ let r=await fetch(url,opt);
+
+ let d;
+
+ try{
+  d=await r.json();
+ }catch(e){
+  throw Error('Server JSON response error');
+ }
+
+ if(!r.ok || d.success===false)
+  throw Error(d.error||'Request failed');
+
+ return d;
+}
+
+/* SEARCH */
+
+function toggleSearch(){
+
+ let s=document.getElementById('searchBox');
+
+ s.classList.toggle('show');
+
+ if(s.classList.contains('show'))
+  document.getElementById('query').focus();
+
+}
+
+function searchVideos(){
+
+ let q=document.getElementById('query').value.trim();
+
+ if(!q)return;
+
+ query=q;
+
+ load(true);
+
+ window.scrollTo(0,0);
+
+}
+
+/* VIDEO CARD */
+
+function card(v){
+
+ let c=document.createElement('div');
+
+ c.className='card';
+
+ let thumb=document.createElement('div');
+
+ thumb.className='card-thumb';
+
+ let i=document.createElement('img');
+
+ i.loading='lazy';
+
+ i.src=v.thumbnail ||
+ 'https://i.ytimg.com/vi/'+v.id+'/hqdefault.jpg';
+
+ i.onerror=()=>{
+  i.src='https://i.ytimg.com/vi/'+v.id+'/hqdefault.jpg';
+ };
+
+ let duration=document.createElement('span');
+
+ duration.className='duration';
+
+ let seconds=Number(v.duration||0);
+
+ if(seconds>0){
+
+  let h=Math.floor(seconds/3600);
+
+  let m=Math.floor((seconds%3600)/60);
+
+  let s=seconds%60;
+
+  duration.textContent=h>0
+   ?h+':'+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0')
+   :m+':'+String(s).padStart(2,'0');
+
+ }
+
+ thumb.append(i,duration);
+
+ let info=document.createElement('div');
+
+ info.className='card-info';
+
+ let avatar=document.createElement('img');
+
+ avatar.className='channel-avatar';
+
+ avatar.src=v.channel_thumbnail ||
+ 'https://www.gstatic.com/youtube/img/branding/favicon/favicon_144x144.png';
+
+ avatar.onerror=()=>{
+  avatar.style.display='none';
+ };
+
+ let details=document.createElement('div');
+
+ details.className='card-details';
+
+ let title=document.createElement('div');
+
+ title.className='card-title';
+
+ title.textContent=v.title||'Video';
+
+ let meta=document.createElement('div');
+
+ meta.className='card-meta';
+
+ meta.textContent=
+ (v.channel||v.uploader||'YouTube')+
+ (v.views?' • '+Number(v.views).toLocaleString()+' views':'')+
+ ' • YouTube';
+
+ details.append(title,meta);
+
+ let menu=document.createElement('button');
+
+ menu.className='card-menu';
+
+ menu.textContent='⋮';
+
+ info.append(avatar,details,menu);
+
+ c.append(thumb,info);
+
+ c.onclick=()=>play(v);
+
+ return c;
+
+}
+
+/* LOAD VIDEOS */
+
+async function load(reset=false){
+
+ if(busy)return;
+
+ busy=true;
+
+ if(reset){
+
+  token=null;
+
+  document.getElementById('videos').innerHTML='';
+
+ }
+
+ document.getElementById('message').textContent='';
+
+ document.getElementById('loading').style.display='block';
+
+ try{
+
+  let u='/api/home?q='+encodeURIComponent(query);
+
+  if(token)
+   u+='&pageToken='+encodeURIComponent(token);
+
+  let d=await api(u);
+
+  (d.videos||[]).forEach(v=>{
+   document.getElementById('videos').appendChild(card(v));
+  });
+
+  token=d.nextPageToken||null;
+
+  if(reset&&!d.videos.length){
+   document.getElementById('message').textContent='No videos found.';
+  }
+
+ }catch(e){
+
+  document.getElementById('message').textContent=e.message;
+
+ }finally{
+
+  busy=false;
+
+  document.getElementById('loading').style.display='none';
+
+ }
+
+}
+
+/* CATEGORY */
+
+function category(q,b){
+
+ query=q;
+
+ document.querySelectorAll('.tabs button').forEach(x=>{
+  x.classList.remove('active');
+ });
+
+ b.classList.add('active');
+
+ load(true);
+
+ window.scrollTo(0,0);
+
+}
+
+/* PLAY */
+
+function play(v){
+
+ current=v;
+
+ document.getElementById('homePlayerFrame').src=
+ 'https://www.youtube.com/embed/'+
+ encodeURIComponent(v.id)+
+ '?autoplay=1&rel=0&playsinline=1';
+
+ document.getElementById('homePlayerTitle').textContent=v.title||'Video';
+
+ document.getElementById('homePlayerChannel').textContent=
+ v.channel||v.uploader||'YouTube';
+
+ document.getElementById('homePlayer').classList.add('show');
+
+ window.scrollTo({
+  top:0,
+  behavior:'smooth'
+ });
+
+}
+
+/* CLOSE PLAYER */
+
+function closeHomePlayer(){
+
+ document.getElementById('homePlayerFrame').src='';
+
+ document.getElementById('homePlayer').classList.remove('show');
+
+ current=null;
+
+}
+
+/* SAVE */
+
+function saveVideo(){
+
+ if(!current)return;
+
+ let saved=JSON.parse(localStorage.getItem('savedVideos')||'[]');
+
+ if(!saved.some(v=>v.id===current.id)){
+
+  saved.push(current);
+
+  localStorage.setItem('savedVideos',JSON.stringify(saved));
+
+  alert('Video Saved!');
+
+ }else{
+
+  alert('Already Saved!');
+
+ }
+
+}
+
+/* SHARE */
+
+function shareVideo(){
+
+ if(!current)return;
+
+ let u=current.url||
+ 'https://www.youtube.com/watch?v='+current.id;
+
+ if(navigator.share){
+
+  navigator.share({
+   title:current.title,
+   url:u
+  }).catch(()=>{});
+
+ }else if(navigator.clipboard){
+
+  navigator.clipboard.writeText(u).then(()=>{
+   alert('Link copied');
+  });
+
+ }
+
+}
+
+/* POPUP */
+
+function popupVideo(){
+
+ if(!current)return;
+
+ window.open(
+  'https://www.youtube.com/embed/'+current.id,
+  '_blank',
+  'width=420,height=300'
+ );
+
+}
+
+/* DOWNLOAD */
+
+function openDownload(){
+
+ if(!current)return;
+
+ document.getElementById('modal').style.display='flex';
+
+ document.getElementById('downloadMessage').textContent='';
+
+ document.getElementById('progress').style.width='0';
+
+}
+
+function closeModal(){
+
+ document.getElementById('modal').style.display='none';
+
+}
+
+async function startDownload(){
+
+ let m=document.getElementById('downloadMessage');
+
+ try{
+
+  m.textContent='Starting...';
+
+  let d=await api('/api/download/start',{
+
+   method:'POST',
+
+   headers:{
+    'Content-Type':'application/json'
+   },
+
+   body:JSON.stringify({
+
+    url:current.url,
+
+    format:document.getElementById('format').value,
+
+    quality:document.getElementById('quality').value
+
+   })
+
+  });
+
+  poll(d.task_id);
+
+ }catch(e){
+
+  m.textContent=e.message;
+
+ }
+
+}
+
+/* DOWNLOAD PROGRESS */
+
+async function poll(id){
+
+ let m=document.getElementById('downloadMessage');
+
+ try{
+
+  let d=await api('/api/download/status/'+id);
+
+  document.getElementById('progress').style.width=
+  (d.progress||0)+'%';
+
+  if(d.status==='completed'){
+
+   m.textContent='Download completed ✓';
+
+   return;
+
+  }
+
+  if(d.status==='error'){
+
+   m.textContent='Error: '+d.error;
+
+   return;
+
+  }
+
+  m.textContent=(d.message||'Downloading')+
+  ' '+(d.progress||0)+'%';
+
+  setTimeout(()=>poll(id),1400);
+
+ }catch(e){
+
+  m.textContent=e.message;
+
+ }
+
+}
+
+/* MY FILES */
+
+async function loadFiles(){
+
+ let b=document.getElementById('files');
+
+ b.innerHTML='<div class="empty">Loading...</div>';
+
+ try{
+
+  let d=await api('/api/files');
+
+  b.innerHTML='';
+
+  if(!d.files.length){
+
+   b.innerHTML='<div class="empty">No downloaded files.</div>';
+
+   return;
+
+  }
+
+  d.files.forEach(f=>{
+
+   let x=document.createElement('div');
+
+   x.className='item';
+
+   let t=document.createElement('b');
+
+   t.textContent=f.name;
+
+   let s=document.createElement('p');
+
+   s.textContent=f.size+' MB';
+
+   let p=document.createElement('button');
+
+   p.textContent='▶ Play Offline';
+
+   p.onclick=()=>{
+
+    let a=document.createElement(
+     /\.(mp3|m4a)$/i.test(f.name)?'audio':'video'
+    );
+
+    a.controls=true;
+
+    a.autoplay=true;
+
+    a.className='offline';
+
+    a.src=f.url;
+
+    let old=x.querySelector('.offline');
+
+    if(old)old.remove();
+
+    x.append(a);
+
+   };
+
+   let o=document.createElement('button');
+
+   o.textContent='Open File';
+
+   o.onclick=()=>window.open(f.url,'_blank');
+
+   let z=document.createElement('button');
+
+   z.className='delete';
+
+   z.textContent='Delete';
+
+   z.onclick=async()=>{
+
+    if(confirm('Delete this file?')){
+
+     await api('/api/files/delete',{
+
+      method:'POST',
+
+      headers:{
+       'Content-Type':'application/json'
+      },
+
+      body:JSON.stringify({
+       name:f.name
+      })
+
+     });
+
+     loadFiles();
+
+    }
+
+   };
+
+   x.append(t,s,p,o,z);
+
+   b.append(x);
+
+  });
+
+ }catch(e){
+
+  b.textContent=e.message;
+
+ }
+
+}
+
+/* HISTORY */
+
+async function loadHistory(){
+
+ let b=document.getElementById('history');
+
+ b.innerHTML='<div class="empty">Loading...</div>';
+
+ try{
+
+  let d=await api('/api/history');
+
+  b.innerHTML='';
+
+  if(!d.history.length){
+
+   b.innerHTML='<div class="empty">No download history.</div>';
+
+   return;
+
+  }
+
+  d.history.forEach(h=>{
+
+   let x=document.createElement('div');
+
+   x.className='item';
+
+   let t=document.createElement('b');
+
+   t.textContent=h.title;
+
+   let f=document.createElement('p');
+
+   f.textContent='Format: '+h.format;
+
+   let dt=document.createElement('p');
+
+   dt.textContent='Date: '+h.date;
+
+   x.append(t,f,dt);
+
+   b.append(x);
+
+  });
+
+ }catch(e){
+
+  b.textContent=e.message;
+
+ }
+
+}
+
+/* NAVIGATION */
+
+function showPage(id,b){
+
+ document.getElementById('homePage').style.display=
+ id==='homePage'?'block':'none';
+
+ document.getElementById('filesPage').classList.toggle(
+  'active',id==='filesPage'
+ );
+
+ document.getElementById('historyPage').classList.toggle(
+  'active',id==='historyPage'
+ );
+
+ if(id!=='homePage'){
+  closeHomePlayer();
+ }
+
+ document.querySelectorAll('.bottom button').forEach(x=>{
+  x.classList.remove('active');
+ });
+
+ b.classList.add('active');
+
+ if(id==='filesPage')loadFiles();
+
+ if(id==='historyPage')loadHistory();
+
+ window.scrollTo(0,0);
+
+}
+
+/* ENTER SEARCH */
+
+document.getElementById('query').addEventListener('keydown',e=>{
+
+ if(e.key==='Enter')searchVideos();
+
+});
+
+/* INFINITE SCROLL */
+
+if('IntersectionObserver' in window){
+
+ observer=new IntersectionObserver(entries=>{
+
+  if(
+   entries[0].isIntersecting&&
+   token&&
+   !busy&&
+   document.getElementById('homePage').style.display!=='none'
+  ){
+
+   load();
+
+  }
+
+ },{
+  rootMargin:'800px'
+ });
+
+ observer.observe(document.getElementById('sentinel'));
+
+}
+
+/* START */
+
+load(true);
+
+</script>
+
+</body>
+</html>
